@@ -18,7 +18,7 @@ header p{margin-top:6px;opacity:.75;font-size:14px;letter-spacing:1px}
 main{max-width:720px;margin:0 auto;padding:0 16px 40px}
 #segno-titolo{text-align:center;font-size:28px;margin:6px 0 2px}
 #segno-mese{text-align:center;opacity:.7;font-size:13px;margin-bottom:18px}
-.card{background:#1e1c33;border:1px solid #3a3760;border-radius:16px;padding:20px}
+.card{background:#1e1c33;margin-bottom:12px;margin-bottom:12px;border:1px solid #3a3760;border-radius:16px;padding:20px}
 .card h2{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e8c87a;margin-bottom:8px;font-family:Arial,Helvetica,sans-serif}
 .card p{font-size:19px;line-height:1.6}
 footer{text-align:center;opacity:.55;font-size:12px;padding:0 16px 30px}
@@ -70,10 +70,18 @@ SEGNI.forEach(function(s){
 function mostra(){
   document.querySelectorAll('#segni button').forEach(function(b){b.classList.toggle('attivo',b.dataset.segno===segnoSelezionato);});
   var main=document.getElementById('contenuto');
-  var frase=(dati[meseSelezionato]||{})[segnoSelezionato]||"";
+  var d=(dati[meseSelezionato]||{})[segnoSelezionato]||{};
+  var frase = (typeof d === 'string') ? d : (d.generale||'');
+  var amore = (typeof d === 'object') ? (d.amore||'') : '';
+  var lavoro = (typeof d === 'object') ? (d.lavoro||'') : '';
+  var consiglio = (typeof d === 'object') ? (d.consiglio||'') : '';
+  var extra = (typeof d === 'object' && d.numero) ? '<div class="card"><h2>Numero e giorni fortunati</h2><p>Numero del mese: <b>'+d.numero+'</b> &nbsp;&bull;&nbsp; Giorni fortunati: <b>'+(d.giorni||[]).join(', ')+'</b></p></div>' : '';
   main.innerHTML='<div id="segno-titolo">'+SIMBOLI[segnoSelezionato]+' '+segnoSelezionato+'</div>'+
   '<div id="segno-mese">'+nomeMese(meseSelezionato)+'</div>'+
-  '<div class="card"><h2>Oroscopo del mese</h2><p>'+frase+'</p></div>';
+  '<div class="card"><h2>Oroscopo del mese</h2><p>'+frase+'</p></div>'+
+  (amore ? '<div class="card"><h2>Amore</h2><p>'+amore+'</p></div>' : '')+
+  (lavoro ? '<div class="card"><h2>Lavoro</h2><p>'+lavoro+'</p></div>' : '')+
+  (consiglio ? '<div class="card"><h2>Consiglio</h2><p>'+consiglio+'</p></div>' : '')+extra;
 }
 mostraMese(); mostra();
 </script>
