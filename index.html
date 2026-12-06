@@ -4,7 +4,7 @@
 <html lang="it">
 <head>
 <!-- VERSIONE AUTOMATICA - 7_0212 ASTRINRETE - CAMBIA SOLO QUI - Il numero in fondo al sito si aggiorna da solo -->
-<script>window.ASTRINRETE_VERSION="7_0212_RIFATTO_SOLO_NUOVO";</script>
+<script>window.ASTRINRETE_VERSION="7_0212_RIFATTO_COMUNE_1LETTERA";</script>
 <!-- Google tag (gtag.js) - Google Analytics Astrinrete G-Y5ZP2MLT7B -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y5ZP2MLT7B"></script>
 <script>
@@ -2136,7 +2136,7 @@ Error generating stack: `+i.message+`
 <!-- Contatore visibile rimosso - resta solo Google Analytics G-Y5ZP2MLT7B --><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script><script src="comuni.js"></script>
 
 <script>
-/* ASTRINRETE PATCH 18-11-2026 - Autocomplete Comune di nascita + Affinità lunghe (28) */
+/* ASTRINRETE PATCH COMUNE - corretta: da 1 lettera, prima chi INIZIA, poi chi CONTIENE, esatto per primo */
 (function(){
   function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
   function fmt(c){return c[0]+" ("+c[1]+")";}
@@ -2153,34 +2153,40 @@ Error generating stack: `+i.message+`
       function hide(){box.style.display="none";}
       inp.addEventListener("input",function(){
         var q=inp.value.trim();
-        if(q.length<2 || !window.ASTRINRETE_COMUNI){hide();return;}
-        var nq=norm(q), out=[];
-        for(var i=0;i<window.ASTRINRETE_COMUNI.length && out.length<12;i++){
-          var c=window.ASTRINRETE_COMUNI[i];
-          if(norm(c[0]).indexOf(nq)===0 || norm(c[0]).indexOf(nq)>-1) out.push(c);
+        if(q.length<1 || !window.ASTRINRETE_COMUNI){hide();return;}
+        var nq=norm(q);
+        var exact=[], prefix=[], contains=[];
+        var all=window.ASTRINRETE_COMUNI;
+        for(var i=0;i<all.length;i++){
+          var c=all[i]; if(!c||!c[0]) continue;
+          var nn=norm(c[0]);
+          if(nn===nq) exact.push(c);
+          else if(nn.indexOf(nq)===0) prefix.push(c);
+          else if(nn.indexOf(nq)>-1) contains.push(c);
         }
-        // prima quelli che iniziano con le lettere digitate
-        out.sort(function(a,b){var an=norm(a[0]).indexOf(nq), bn=norm(b[0]).indexOf(nq); return an-bn;});
+        var out=exact.concat(prefix, contains).slice(0,12);
         if(!out.length){hide();return;}
         box.innerHTML="";
         out.forEach(function(c){
           var d=document.createElement("div");
           d.textContent=fmt(c);
           d.style.cssText="padding:11px 14px;cursor:pointer;font-size:15px;color:#0a1230;border-bottom:1px solid #f0e6c8;";
-          d.addEventListener("mousedown",function(e){
-            e.preventDefault();
+          function pick(e){ if(e){e.preventDefault();e.stopPropagation();}
             var setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,"value").set;
             setter.call(inp, c[0]);
             inp.dispatchEvent(new Event("input",{bubbles:true}));
             inp.dispatchEvent(new Event("change",{bubbles:true}));
-            hide();
-          });
+            hide(); try{inp.blur();}catch(err){}
+          }
+          d.addEventListener("mousedown",pick);
+          d.addEventListener("click",pick);
+          d.addEventListener("touchend",pick,{passive:false});
           box.appendChild(d);
         });
         box.style.display="block";
       });
-      inp.addEventListener("blur",function(){setTimeout(hide,200);});
-      document.addEventListener("click",function(e){if(!box.contains(e.target) && e.target!==inp) hide();});
+      inp.addEventListener("blur",function(){setTimeout(hide,250);});
+      document.addEventListener("click",function(e){if(!box.contains(e.target) && e.target!==inp) hide();},true);
     });
     return true;
   }
@@ -2211,7 +2217,7 @@ window.ASTRINRETE_744_anticipazione = function(segno, giorno){ return window.AST
 
 <!-- ASTRINRETE 6_2511 - 25/11/2026 - Frasi + Oroscopo giorno speciali 08/12/2026-31/12/2027 + Settimane speciali - Tutti testi stessa lunghezza ~547 caratteri -->
 <script>
-window.ASTRINRETE_VERSION="7_0212_RIFATTO_SOLO_NUOVO";
+window.ASTRINRETE_VERSION="7_0212_RIFATTO_COMUNE_1LETTERA";
 window.ASTRINRETE_FRASI_SPECIALI={"2026-12-08": "Oggi inizia il Natale, si accendono le luci. Accendi anche tu una luce piccola, dentro di te, per chi ami.", "2026-12-24": "Oggi è la Vigilia, è la sera più bella dell'anno. Stasera non serve niente di perfetto, serve solo stare insieme, con chi ami.", "2026-12-25": "Oggi è Natale. Non servono regali grandi, serve stare vicini. Dì ti voglio bene a chi hai accanto.", "2026-12-26": "Oggi è Santo Stefano, è il giorno per stare ancora insieme, senza fretta. Goditi la famiglia, il cibo, la calma.", "2026-12-31": "Oggi è l'ultimo giorno dell'anno. Ringrazia per quello che è stato, anche se è stato difficile, e apri il cuore a quello che verrà.", "2027-01-01": "Oggi chiudi un anno e ne apri uno nuovo. Porta con te solo quello che ti ha fatto bene.", "2027-01-06": "Oggi arriva la Befana, ma il regalo più bello è una persona che ti vuole bene. Guardati intorno, ce l'hai già.", "2027-02-14": "Oggi l'amore ti guarda. Non avere paura di dirlo, con una parola vera, anche piccola.", "2027-03-08": "Oggi è la tua festa. Non aspettare che te lo dicano gli altri: festeggiati tu, con una cosa che ti fa stare bene.", "2027-03-19": "Oggi pensa a tuo padre, vicino o lontano. Un pensiero, una chiamata, un abbraccio: lui capisce tutto.", "2027-03-28": "Oggi è Pasqua, è un giorno di rinascita. Lascia andare quello che ti pesa e ricomincia da una cosa bella.", "2027-03-29": "Oggi è Pasquetta, è il giorno per stare fuori, con chi ti fa ridere. Prenditi un'ora di aria e di leggerezza.", "2027-04-25": "Oggi è il giorno della libertà. Prenditi un momento per fare quello che ti fa stare davvero libero.", "2027-05-01": "Oggi il lavoro si ferma, tu no. Fermati anche tu, riposati, te lo sei meritato.", "2027-05-09": "Oggi è la festa della mamma. Chiamala, abbracciala, dille grazie. Per lei è il regalo più grande.", "2027-06-02": "Oggi è la festa della Repubblica. Sii fiero di chi sei e di dove sei arrivato, con le tue forze.", "2027-08-15": "Oggi è Ferragosto, il cuore dell'estate. Fai una cosa semplice: mare, montagna, o solo un gelato con chi ami.", "2027-10-02": "Oggi è la festa dei nonni. Chi ti ha insegnato ad amare merita una chiamata, un abbraccio, un pensiero.", "2027-10-31": "Oggi è Halloween, è il giorno per ridere un po'. Mettiti una maschera di allegria, anche solo per un'ora.", "2027-11-01": "Oggi è Ognissanti, è il giorno di tutti i santi e di tutte le persone buone che hai incontrato. Ringraziale con il cuore.", "2027-11-02": "Oggi il cuore si ferma un attimo, per chi non c'è più ma vive ancora nei tuoi ricordi. Accendi un pensiero per loro.", "2027-12-08": "Oggi si accende la prima luce del Natale. Fermati un attimo e pensa a una persona che vuoi bene: mandale un pensiero bello.", "2027-12-24": "Oggi è Vigilia, si sente il Natale nell'aria. Prepara il cuore, non la tavola: l'abbraccio di stasera è il regalo più grande.", "2027-12-25": "Oggi è Natale, e il tuo cuore sa cosa fare. Guarda chi hai vicino, sorridi, e dì grazie per averlo accanto.", "2027-12-26": "Oggi è Santo Stefano, si sta ancora insieme, con calma. Non correre, goditi questo giorno lento, con la famiglia.", "2027-12-31": "Oggi l'anno finisce. Lascia andare quello che ti ha fatto male e tieni stretto quello che ti ha fatto crescere. Domani si ricomincia."};
 window.ASTRINRETE_SETTIMANE_SPECIALI={"2026-12-21": "Questa è la settimana di Natale, la più bella dell'anno. Il lavoro può aspettare, la famiglia no.", "2026-12-28": "Questa è la settimana di Capodanno, si chiude un anno e se ne apre uno nuovo. Porta con te solo quello che ti ha fatto bene.", "2027-02-08": "Questa è la settimana di San Valentino, il cielo parla d'amore per tutti, non solo per chi è in coppia.", "2027-03-22": "Questa è la settimana di Pasqua, una settimana di rinascita. Lascia andare quello che ti pesa e ricomincia.", "2027-08-09": "Questa è la settimana di Ferragosto, il cuore dell'estate. Prenditi un'ora di aria, di mare, di calma.", "2027-09-27": "Questa è la settimana dei Nonni e dei Defunti, una settimana per ricordare e per abbracciare chi ami.", "2027-12-20": "Questa è la settimana di Natale, la più bella dell'anno. Il lavoro può aspettare, la famiglia no.", "2027-12-27": "Questa è la settimana di Capodanno, si chiude un anno e se ne apre uno nuovo. Porta con te solo quello che ti ha fatto bene."};
 // Oroscopo giorno speciale: testo completo in oroscopi_speciali_8dic2026_31dic2027.txt - 312 testi, media 547 caratteri
@@ -2282,97 +2288,7 @@ window.ASTRINRETE_SETTIMANE_SPECIALI={"2026-12-21": "Questa è la settimana di N
 
 
 
-<!-- ASTRINRETE FIX4 06/12/2026 - Comune con datalist nativo, niente tendina fissa -->
-<script>
-(function(){
-  function norm(s){return (s||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-  function getComuni(){
-    if(window.ASTRINRETE_COMUNI && window.ASTRINRETE_COMUNI.length) return window.ASTRINRETE_COMUNI;
-    if(window.COMUNI && window.COMUNI.length) return window.COMUNI;
-    return null;
-  }
-  var comuniLoading=false;
-  function ensureComuni(cb){
-    if(getComuni()){ if(cb) cb(); return; }
-    if(comuniLoading){ if(cb) setTimeout(cb,500); return; }
-    comuniLoading=true;
-    fetch('comuni.js').then(function(r){return r.text();}).then(function(txt){
-      try{ new Function(txt)(); }catch(e){ try{ eval(txt); }catch(e2){} }
-      comuniLoading=false; if(cb) cb();
-    }).catch(function(){ comuniLoading=false; if(cb) cb(); });
-  }
-  ensureComuni();
-  // Rimuovi ogni vecchia tendina fissa dei FIX precedenti, se presente
-  function killOldBoxes(){ document.querySelectorAll('#astrinrete-comuni-box').forEach(function(b){ b.remove(); }); }
-  killOldBoxes();
 
-  var datalist=document.createElement('datalist');
-  datalist.id='astrinrete-comuni-list';
-  document.body.appendChild(datalist);
-
-  function fill(q){
-    var arr=getComuni();
-    datalist.innerHTML='';
-    if(!arr || !q || q.trim().length<2) return;
-    var nq=norm(q.trim()), out=[];
-    for(var i=0;i<arr.length && out.length<30;i++){
-      var c=arr[i]; if(!c) continue;
-      var nome=Array.isArray(c)?c[0]:(c.nome||c.comune||'');
-      var prov=Array.isArray(c)?c[1]:'';
-      if(nome && norm(nome).indexOf(nq)===0) out.push(nome+(prov?' ('+prov+')':''));
-    }
-    if(!out.length){
-      for(var j=0;j<arr.length && out.length<30;j++){
-        var c2=arr[j]; if(!c2) continue;
-        var n2=Array.isArray(c2)?c2[0]:(c2.nome||c2.comune||'');
-        var p2=Array.isArray(c2)?c2[1]:'';
-        if(n2 && norm(n2).indexOf(nq)>-1) out.push(n2+(p2?' ('+p2+')':''));
-      }
-    }
-    out.forEach(function(label){
-      var o=document.createElement('option'); o.value=label; datalist.appendChild(o);
-    });
-  }
-  function attach(inp){
-    if(!inp) return;
-    // il datalist va riattaccato a ogni render di React
-    if(inp.getAttribute('list')!=='astrinrete-comuni-list') inp.setAttribute('list','astrinrete-comuni-list');
-    if(inp.dataset.astrinreteFix4) return;
-    inp.dataset.astrinreteFix4='1';
-    inp.setAttribute('autocomplete','off');
-    inp.addEventListener('input', function(){ fill(inp.value); });
-    inp.addEventListener('focus', function(){ fill(inp.value); });
-    // Quando scegli dal datalist, il valore arriva con " (NA)": togli la provincia e lascia solo il nome
-    inp.addEventListener('change', function(){
-      var v=(inp.value||'').trim();
-      var m=v.match(/^(.+?)\s*\(([A-Z]{2})\)\s*$/);
-      if(m){
-        var solo=m[1];
-        var proto=window.HTMLInputElement.prototype;
-        var desc=Object.getOwnPropertyDescriptor(proto,'value');
-        if(desc && desc.set) desc.set.call(inp, solo); else inp.value=solo;
-        inp.dispatchEvent(new Event('input',{bubbles:true}));
-      }
-    });
-  }
-  function scan(){
-    try{
-      killOldBoxes();
-      if(!document.getElementById('astrinrete-comuni-list')) document.body.appendChild(datalist);
-      document.querySelectorAll('input').forEach(function(inp){
-        var ph=(inp.placeholder||'')+' '+(inp.getAttribute('aria-label')||'');
-        if(/Comune di nascita/i.test(ph)) attach(inp);
-      });
-      document.querySelectorAll('input[placeholder]').forEach(function(inp){
-        if(/citt[aà]/i.test(inp.placeholder||'')) inp.placeholder='Scrivi il Comune di nascita';
-      });
-    }catch(e){}
-  }
-  setInterval(scan, 400); scan();
-  // Precarica i primi suggerimenti se l'utente ha già scritto qualcosa
-  setInterval(function(){ var el=document.querySelector('input[list="astrinrete-comuni-list"]'); if(el && el.value) fill(el.value); }, 1500);
-})();
-</script>
 
 
 
