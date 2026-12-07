@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics - Astrinrete G-Y5ZP2MLT7B -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y5ZP2MLT7B"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Y5ZP2MLT7B');
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Astrinrete — Coming Soon</title>
@@ -58,5 +67,13 @@
   }catch(e){}
 })();
 </script>
+
+<script>
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href="/"]') : null;
+  if(a && typeof gtag === 'function'){ try{ gtag('event', 'click_it_flag', {event_category:'language', event_label:'EN_to_IT'}); }catch(err){} }
+}, true);
+</script>
+
 </body>
 </html>
