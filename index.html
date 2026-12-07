@@ -2327,6 +2327,14 @@ window.ASTRINRETE_SETTIMANE_SPECIALI={"2026-12-21": "Questa è la settimana di N
   window.__oroscopo4=function(segno){ return get4(segno) || ['','','','']; };
 })();
 </script>
+
+<script>
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href="/en/"]') : null;
+  if(a && typeof gtag === 'function'){ try{ gtag('event', 'click_en_flag', {event_category:'language', event_label:'IT_to_EN'}); }catch(err){} }
+}, true);
+</script>
+
 </body>
 
 
