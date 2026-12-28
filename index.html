@@ -792,6 +792,64 @@ function coordinateComune(nome){
   if(kk==="reggio nellemilia"||kk==="reggio nell emilia")kk="reggio emilia";
   if(COMUNI[kk])return{lat:COMUNI[kk][0],lon:COMUNI[kk][1],noto:true};
   return{lat:42.50,lon:12.50,noto:false}}
+/* ============ tradizioni ============ */
+var TRADIZIONI=[
+ {id:"celtico",nome:"Oroscopo celtico",icona:"♧",dati:function(){return ASTRINRETE_CELTICO},campi:"gm",
+  sotto:"L'albero della tua nascita, secondo il calendario dei druidi",
+  storia:"Nella tradizione celtica ogni periodo dell'anno era legato a un albero sacro: tredici alberi, come le lune dell'anno, ognuno con il suo carattere e la sua forza. Il tuo albero si scopre dal giorno e dal mese di nascita.",
+  etichettaSegno:"Il tuo albero"},
+ {id:"cinese",nome:"Oroscopo cinese",icona:"龍",dati:function(){return ASTRINRETE_CINESE},campi:"gma",
+  sotto:"L'animale del tuo anno, secondo il calendario lunare",
+  storia:"In Cina il calendario segue la Luna: ogni anno porta il nome di un animale, in un ciclo di dodici, e comincia con il Capodanno lunare, tra gennaio e febbraio. Per questo chiediamo anche il giorno e il mese: chi nasce prima del Capodanno appartiene all'animale dell'anno precedente.",
+  etichettaSegno:"Il tuo animale"},
+ {id:"egizio",nome:"Oroscopo egizio",icona:"☥",dati:function(){return ASTRINRETE_EGIZIO},campi:"gm",
+  sotto:"La divinità che veglia sul tuo giorno di nascita",
+  storia:"Nell'antico Egitto l'anno era diviso in periodi dedicati alle divinità: dodici segni, dal Nilo a Sekhmet, ognuno con le sue qualità. Il tuo segno si scopre dal giorno e dal mese di nascita.",
+  etichettaSegno:"La tua divinità"},
+ {id:"maya",nome:"Oroscopo maya",icona:"☀",dati:function(){return ASTRINRETE_MAYA},campi:"gma",
+  sotto:"Il tuo nahual nel calendario sacro Tzolk'in",
+  storia:"I Maya contavano i giorni con il Tzolk'in, il calendario sacro di 260 giorni: venti segni, i nahual, combinati con tredici numeri. Il tuo nahual e il tuo numero si scoprono dalla data completa di nascita.",
+  etichettaSegno:"Il tuo nahual"},
+ {id:"indiano",nome:"Oroscopo indiano",icona:"✿",dati:function(){return ASTRINRETE_INDIANO},campi:"gmaoc",
+  sotto:"La tua stella di nascita, tra le 27 nakshatra",
+  storia:"In India la Luna attraversa 27 dimore celesti, le nakshatra: la stella in cui si trovava la Luna alla tua nascita racconta il tuo mondo emotivo. Per trovarla servono data, ora e comune di nascita; senza l'ora ti mostreremo onestamente le due stelle possibili.",
+  etichettaSegno:"La tua nakshatra"},
+ {id:"giapponese",nome:"Oroscopo giapponese",icona:"❀",dati:function(){return ASTRINRETE_GIAPPONESE},campi:"a",
+  sotto:"L'animale e l'elemento del tuo anno",
+  storia:"Anche in Giappone l'anno porta il nome di un animale, ma il ciclo ricomincia il 1º gennaio, non con il Capodanno lunare: basta quindi il tuo anno di nascita. Due differenze rispetto alla Cina: il Maiale diventa Cinghiale e la Capra diventa Pecora. A ogni anno si unisce anche uno dei cinque elementi.",
+  etichettaSegno:"Il tuo animale"},
+ {id:"arabo",nome:"Oroscopo arabo",icona:"☾",dati:function(){return ASTRINRETE_ARABO},campi:"gmaoc",
+  sotto:"La dimora della Luna alla tua nascita, tra le 28 manazil",
+  storia:"Gli astronomi arabi dividevano il cammino della Luna in 28 dimore, le manazil: la dimora in cui si trovava la Luna alla tua nascita descrive il tuo sentire più profondo. Servono data, ora e comune; senza l'ora ti mostreremo onestamente le due dimore possibili.",
+  etichettaSegno:"La tua dimora lunare"},
+ {id:"nordico",nome:"Oroscopo nordico",icona:"ᚠ",dati:function(){return ASTRINRETE_NORDICO},campi:"gm",
+  sotto:"La runa del tuo periodo di nascita",
+  storia:"Le rune erano i segni sacri dei popoli del Nord: ventiquattro simboli, ognuno con il suo significato. L'abbinamento tra rune e periodi dell'anno è una lettura moderna, costruita in tempi recenti a partire dai significati tradizionali delle rune: te lo diciamo con chiarezza, perché Astrinrete preferisce l'onestà alle favole.",
+  etichettaSegno:"La tua runa"},
+ {id:"africano",nome:"Oroscopo africano",icona:"◎",dati:function(){return ASTRINRETE_AFRICANO},campi:"gm",
+  sotto:"Il simbolo delle tue radici",
+  storia:"L'Africa è un continente di moltissime culture, ognuna con i suoi simboli e i suoi racconti del cielo: non esiste un unico oroscopo africano antico. Quello che ti proponiamo è la versione più diffusa in tempi moderni, con dodici simboli legati ai periodi dell'anno, dichiarata come tale.",
+  etichettaSegno:"Il tuo simbolo"},
+ {id:"nativi",nome:"Nativi americani",icona:"✦",dati:function(){return ASTRINRETE_NATIVI_AMERICANI},campi:"gm",
+  sotto:"Il tuo animale totem",
+  storia:"I popoli nativi del Nord America vivevano in profondo ascolto della natura e degli animali, guide e compagni di cammino. L'abbinamento tra dodici totem e periodi dell'anno è una lettura moderna ispirata a quel mondo, non un calendario antico tramandato: te lo diciamo con chiarezza.",
+  etichettaSegno:"Il tuo totem"}
+];
+function tradizione(id){for(var i=0;i<TRADIZIONI.length;i++)if(TRADIZIONI[i].id===id)return TRADIZIONI[i];return null}
+
+/* lettura dei periodi "24 dicembre – 20 gennaio", "1–7 gennaio, 19–28 giugno" ecc. */
+function parsePeriodi(periodo){
+  var out=[];var parti=periodo.split(",");
+  for(var i=0;i<parti.length;i++){
+    var p=parti[i].trim();var m;
+    m=p.match(/^(\d{1,2})\s+([a-zà]+)\s*[–—-]\s*(\d{1,2})\s+([a-zà]+)$/);
+    if(m){out.push({g1:+m[1],m1:MESI.indexOf(m[2])+1,g2:+m[3],m2:MESI.indexOf(m[4])+1});continue}
+    m=p.match(/^(\d{1,2})\s*[–—-]\s*(\d{1,2})\s+([a-zà]+)$/);
+    if(m){var mm=MESI.indexOf(m[3])+1;out.push({g1:+m[1],m1:mm,g2:+m[2],m2:mm});continue}
+  }
+  return out;
+}
+function norm360(x){return ((x%360)+360)%360}
 function dentroPeriodo(g,m,per){
   var v=m*100+g,v1=per.m1*100+per.g1,v2=per.m2*100+per.g2;
   if(v1<=v2)return v>=v1&&v<=v2;
