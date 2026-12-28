@@ -579,7 +579,7 @@ body.cookie-aperto .wrap{padding-bottom:320px}
 <nav class="menu-overlay" id="menu" aria-label="Menu principale">
   <div class="wrap">
     <div class="topbar">
-      <button class="mini" data-vai="home"><img src="assets/logo.jpg" alt="Logo Astrinrete"><span>Astrinrete</span></button>
+      <button class="mini" data-vai="home"><img src="logo.jpg" alt="Logo Astrinrete"><span>Astrinrete</span></button>
       <button class="chiudi" id="menu-chiudi">Chiudi ✕</button>
     </div>
     <div id="menu-voci"></div>
@@ -962,7 +962,7 @@ function cancellaDatiSalvati(){
 var profilo=caricaProfiloSalvato();
 var ultimoDiploma=null;
 function topbar(){
-  return '<div class="topbar"><button class="mini" data-vai="home"><img src="assets/logo.jpg" alt="Logo Astrinrete"><span>Astrinrete</span></button>'+
+  return '<div class="topbar"><button class="mini" data-vai="home"><img src="logo.jpg" alt="Logo Astrinrete"><span>Astrinrete</span></button>'+
   '<button class="menubtn" id="menu-apri" aria-haspopup="true" aria-expanded="false">Menu <span class="bars"><i></i><i></i><i></i></span></button></div>';
 }
 function donazioneDiscreta(){
@@ -1057,7 +1057,7 @@ var orientamentoDiploma="verticale";
 function diplomaHtml(d){
   var sez=(d.sezioni||[]).map(function(s){
     return '<div class="sezione-dip"><h4>'+esc(s.titolo)+'</h4><p>'+esc(s.testo)+'</p></div>'}).join("");
-  return '<div class="diploma'+(orientamentoDiploma==="orizzontale"?" orizzontale":"")+'"><img src="assets/logo.jpg" alt="Logo Astrinrete">'+
+  return '<div class="diploma'+(orientamentoDiploma==="orizzontale"?" orizzontale":"")+'"><img src="logo.jpg" alt="Logo Astrinrete">'+
   '<div class="intestazione">'+esc(d.intestazione)+'</div>'+
   '<div class="nome-calligrafia">'+esc(d.nome)+'</div>'+
   '<div class="dip-corpo"><div class="dip-sinistra">'+
@@ -1283,7 +1283,7 @@ function vistaHome(){
   var periodoSettimana=dataBreveCivile(edizione.inizio,false)+" – "+dataBreveCivile(edizione.fine,false);
   var meseCorrente=cap(MESI[oggi.getUTCMonth()])+" "+oggi.getUTCFullYear();
   var html=topbar()+
-  '<div class="hero"><img class="logo" src="assets/logo.jpg" alt="Logo Astrinrete">'+
+  '<div class="hero"><img class="logo" src="logo.jpg" alt="Logo Astrinrete">'+
   '<div class="nome-sito">Astrinrete</div>'+
   '<div class="ornamento">✦</div>'+
   '<p class="data-oggi">'+dataLungaCivile(oggi)+'</p>'+
