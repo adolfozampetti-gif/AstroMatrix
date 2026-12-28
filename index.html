@@ -594,6 +594,7 @@ body.cookie-aperto .wrap{padding-bottom:320px}
   </div>
 </div>
 <script src="assets/effemeridi.js"></script>
+<script src="assets/immagini-1.js"></script><script src="assets/immagini-2.js"></script><script src="assets/immagini-3.js"></script><script src="assets/immagini-4.js"></script>
 <script src="assets/data/celtico.js"></script>
 <script src="assets/data/cinese.js"></script>
 <script src="assets/data/egizio.js"></script>
@@ -1010,7 +1011,7 @@ function slugSegno(nome){
     .replace(/['\u2019]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 }
 function percorsoSegno(tipo,nome,pergamena){
-  return "assets/segni/"+tipo+"-"+slugSegno(nome)+(pergamena?"-p":"")+".webp";
+  var f=tipo+"-"+slugSegno(nome)+(pergamena?"-p":"")+".webp"; return (window.ASTRINRETE_IMMAGINI&&window.ASTRINRETE_IMMAGINI[f])||("assets/segni/"+f);
 }
 function imgTag(tipo,nome,pergamena,alt,classe){
   return '<img'+(classe?' class="'+classe+'"':"")+' src="'+percorsoSegno(tipo,nome,pergamena)+
