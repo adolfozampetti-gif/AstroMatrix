@@ -1291,6 +1291,16 @@ function generaPdfBlob(d){
     },function(err){prep.contenitore.remove();throw err});
   });
 }
+/* Conteggio anonimo dei download del diploma: solo evento GA4,
+   nessun nome, nessuna data di nascita, nessun segno.
+   Parte solo se il visitatore ha accettato i cookie. */
+function contaDownloadDiploma(){
+  try{
+    if(leggiSceltaCookie()!=="accettato")return;
+    if(typeof gtag!=="function")return;
+    gtag("event","download_diploma",{event_category:"diploma",orientamento:orientamentoDiploma});
+  }catch(e){}
+}
 function scaricaDiploma(d){
   var bottone=$("btn-scarica"),nota=$("nota-pdf");
   var testoOriginale=bottone?bottone.textContent:"";
@@ -1299,6 +1309,7 @@ function scaricaDiploma(d){
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
     a.download=nomeFilePdf(d);
     document.body.appendChild(a);a.click();a.remove();
+    contaDownloadDiploma();
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
     if(nota)nota.textContent="Diploma scaricato: "+nomeFilePdf(d)+", una sola pagina A4 "+orientamentoDiploma+". Lo trovi nei download del telefono: da lì puoi stamparlo o inviarlo.";
   }).catch(function(){
@@ -1999,7 +2010,7 @@ function vistaPrivacy(){
   '<p>Per non chiederteli in ogni sezione, questi dati vengono ricordati solo nella memoria locale del browser su questo dispositivo, anche alla visita successiva: così trovi già compilati i moduli del Tema natale, dei Numeri, dell\u2019oroscopo indiano, dell\u2019oroscopo arabo e delle altre sezioni. Non vengono inviati a un server, non sono conservati da Astrinrete e non vengono venduti o ceduti a terzi.</p>'+
   '<p>Puoi cancellarli quando vuoi con il pulsante <strong>«Cancella i miei dati»</strong> nella pagina «Accedi a tutto Astrinrete»: la cancellazione svuota subito i moduli su questo dispositivo. Puoi eliminarli anche cancellando i dati del browser. Se condividi il telefono o il computer con altre persone, ti consigliamo di cancellarli dopo l\u2019uso.</p>'+
   '<div class="azioni"><button class="btn-ghost btn-nav" data-vai="modulo">Vai alla pagina dei tuoi dati</button></div>'+
-  '<p>Il sito usa cookie tecnici e la memoria locale del browser per ricordare la tua scelta sul banner e i dati che hai inserito, e può usare, se presenti, strumenti di statistica anonima per capire quante persone visitano le pagine. Nessun cookie di profilazione.</p>'+
+  '<p>Il sito usa cookie tecnici e la memoria locale del browser per ricordare la tua scelta sul banner e i dati che hai inserito, e può usare, se presenti, strumenti di statistica anonima per capire quante persone visitano le pagine e, solo se accetti i cookie, contare in forma anonima quanti diplomi vengono scaricati, senza nome, data di nascita o segno. Nessun cookie di profilazione.</p>'+
   '<p>Le donazioni volontarie avvengono su PayPal, che tratta i dati secondo la propria informativa. I contenuti sui nomi provengono da Wikipedia (it.wikipedia.org), licenza CC BY-SA 4.0.</p>'+
   '<p style="margin:0">Per qualsiasi domanda sulla privacy: <a href="mailto:postmaster@astrinrete.it">postmaster@astrinrete.it</a></p></div>';
   render(pagina("Privacy e Cookie","",corpo));
